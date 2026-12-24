@@ -45,7 +45,7 @@ A buyout model usually ends in one number, the yearly return. That number hides 
 
 ## How the design works
 
-The block is the capital structure. Amber is the senior loan, coral is the junior loan and ice blue is the equity, and those colors keep their meaning down the page. The stack grows as the company gains value, and the loan layers shrink as they are paid. The clear case bends light the way real acrylic does. The page works without it: a still picture loads first, and the 3D code waits until someone moves, touches or types.
+The page takes its flat red, heavy bars and wide numerals from the emergency banknotes that Herbert Bayer designed in 1923. The block is the capital structure. Black is the senior loan, blue is the junior loan and yellow is the equity, and those colors keep their meaning down the page. The stack grows as the company gains value, and the loan layers shrink as they are paid. The clear case bends light the way real acrylic does. The page works without it: a still picture loads first, and the 3D code waits until someone moves, touches or types.
 
 ## How it works
 
