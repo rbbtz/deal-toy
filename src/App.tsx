@@ -30,7 +30,7 @@ class Quiet extends Component<{ children: ReactNode }, { off: boolean }> {
 
 function Panel({ title, children, note }: { title: string; note?: ReactNode; children: ReactNode }) {
   return (
-    <section className="bg-white px-5 py-6 sm:px-8 sm:py-7">
+    <section className="border-ink border-t-8 bg-white pt-4 pb-7">
       <h2 className="h-section">{title}</h2>
       {note && <p className="mt-1.5 max-w-[64ch] text-soft">{note}</p>}
       {children}
@@ -126,13 +126,11 @@ export default function App() {
 
   return (
     <>
-      <header className="leather on-desk text-white">
-        <div className="mx-auto grid max-w-[84rem] grid-cols-[minmax(0,1fr)] gap-x-10 px-4 pt-5 pb-7 sm:px-10 lg:grid-cols-[1.08fr_1fr]">
+      <header className="note on-desk text-white">
+        <div className="mx-auto grid max-w-[84rem] grid-cols-[minmax(0,1fr)] gap-x-10 px-4 pt-9 pb-7 sm:px-10 lg:grid-cols-[1.08fr_1fr]">
           <div className="flex flex-col">
             <p className="font-bold">Deal Toy</p>
-            <h1 className="mt-6 max-w-[15ch] font-display font-semibold text-[clamp(2.5rem,5.6vw,4.9rem)] leading-[1.01] tracking-[-0.025em] lg:mt-10">
-              {line}
-            </h1>
+            <h1 className="mt-6 max-w-[13ch] font-display font-black text-[clamp(2.4rem,5.5vw,4.9rem)] leading-[0.94] tracking-[-0.05em] lg:mt-10">{line}</h1>
             <p className="mt-4 max-w-[46ch] text-[1.2rem] leading-snug">
               {reason} {r.equity > 0 && r.multiple > 0 && `That is ${pct(r.irr)} a year for ${deal.years}\u00a0years.`}
             </p>
@@ -146,18 +144,18 @@ export default function App() {
                     aria-pressed={deal.name === s.deal.name}
                     title={s.note}
                     onClick={() => load(s.deal)}
-                    className="border-2 border-white/70 px-4 py-2 font-semibold hover:bg-white/15 aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-ink"
+                    className="border-3 border-white px-4 py-2 font-semibold hover:bg-white/15 aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-ink"
                   >
                     {s.title}
                   </button>
                 ))}
               </div>
-              <p className="mt-2 text-white/85">{DEALS.find((s) => s.deal.name === deal.name)?.note ?? "Your own deal"}</p>
+              <p className="mt-2 text-white">{DEALS.find((s) => s.deal.name === deal.name)?.note ?? "Your own deal"}</p>
             </fieldset>
           </div>
 
           <div>
-            <div className="relative mx-auto toy-fade h-[23rem] w-full max-w-[34rem] cursor-grab sm:h-[30rem]">
+            <div className="relative mx-auto h-[23rem] w-full max-w-[34rem] cursor-grab sm:h-[30rem]">
               <img
                 src="toy.webp"
                 alt=""
@@ -176,7 +174,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="mt-2 grid items-end gap-x-10 gap-y-5 border-white/30 border-t pt-5 lg:col-span-2 lg:grid-cols-[1.08fr_1fr]">
+          <div className="mt-2 grid items-end gap-x-10 gap-y-5 border-white border-t-4 pt-5 lg:col-span-2 lg:grid-cols-[1.08fr_1fr]">
             <Slider
               dark
               label="Move through the deal"
@@ -199,7 +197,7 @@ export default function App() {
                     <i aria-hidden="true" className={`size-3 shrink-0 ${c}`} />
                     {k}
                   </dt>
-                  <dd className="font-display text-[clamp(1.15rem,1.9vw,1.6rem)] leading-tight">{short(v)}</dd>
+                  <dd className="font-black font-display text-[clamp(1.2rem,2.3vw,2rem)] leading-tight tracking-[-0.04em]">{short(v)}</dd>
                 </div>
               ))}
             </dl>
@@ -207,13 +205,16 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-[84rem] grid-cols-[minmax(0,1fr)] items-start gap-5 px-4 py-6 sm:px-10 lg:grid-cols-[21.5rem_minmax(0,1fr)]">
-        <aside className="bg-white px-5 py-6 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto" aria-label="Terms of the deal">
+      <main className="mx-auto grid max-w-[84rem] grid-cols-[minmax(0,1fr)] items-start gap-9 px-4 py-6 sm:px-10 lg:grid-cols-[21.5rem_minmax(0,1fr)]">
+        <aside
+          className="border-note border-t-8 bg-white pt-4 pr-2 pb-6 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto"
+          aria-label="Terms of the deal"
+        >
           <h2 className="h-section mb-4">The terms</h2>
           <Terms deal={deal} set={set} />
         </aside>
 
-        <div className="min-w-0 space-y-5">
+        <div className="min-w-0 space-y-4">
           <Panel
             title="Where the gain comes from"
             note="Sales growth and better margins come from running the company well. The rest depends on debt and on the prices paid."
@@ -254,7 +255,7 @@ export default function App() {
                   <span className="font-semibold tabular-nums">{e === null ? "60%+" : `${e.toFixed(0)}%`}</span>
                   <i
                     aria-hidden="true"
-                    className={`mt-1 block ${i + 1 === dropYear ? "bg-desk" : "bg-[#c9a9b4]"}`}
+                    className={`mt-1 block ${i + 1 === dropYear ? "bg-desk" : "bg-[#bdbdbd]"}`}
                     style={{ height: `${Math.max(3, ((e ?? 60) / 60) * 84)}px` }}
                   />
                   <span className="text-soft">{`Year ${i + 1}`}</span>
@@ -285,7 +286,7 @@ export default function App() {
               target={target}
               onPick={(entry, exit) => set({ entry, exit })}
             />
-            <p className="mt-2 text-soft">Blue squares reach the target. Coral ones lose money. Pick a square to use its prices.</p>
+            <p className="mt-2 text-soft">Yellow squares reach the target. Red ones lose money. Pick a square to use its prices.</p>
           </Panel>
 
           <Panel

@@ -1,38 +1,36 @@
 @import "tailwindcss";
-@import "@fontsource-variable/bodoni-moda/opsz.css";
-@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource-variable/archivo/wdth.css";
 
-/* Oxblood desk leather, and the three layers cast inside the block: amber senior loan, coral junior loan, ice blue equity. */
+/* Flat red, heavy black bars and wide numerals, after the emergency banknotes Herbert Bayer drew in 1923. Inside the block: black senior loan, blue junior loan, yellow equity. */
 @theme {
-  --font-display: "Bodoni Moda Variable", "Bodoni 72", Didot, serif;
-  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
-  --color-desk: #521427;
-  --color-desk-deep: #3a0b1a;
-  --color-ink: #2b0c17;
-  --color-soft: #6d4d57;
-  --color-page: #f2ebee;
-  --color-rule: #d9c8ce;
-  --color-equity: #8fd3e8;
-  --color-equity-deep: #12657f;
-  --color-junior: #f0745c;
-  --color-junior-deep: #b23a24;
-  --color-senior: #f2b134;
+  --font-display: "Archivo Variable", system-ui, sans-serif;
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --color-desk: #111111;
+  --color-desk-deep: #d9211a;
+  --color-ink: #111111;
+  --color-soft: #4d4d4d;
+  --color-page: #ececec;
+  --color-rule: #bdbdbd;
+  --color-equity: #ffd60a;
+  --color-equity-deep: #111111;
+  --color-junior: #2447ff;
+  --color-junior-deep: #d9211a;
+  --color-senior: #111111;
+  --color-note: #d9211a;
 }
 
 @layer base {
   html {
-    background: var(--color-page);
+    background: white;
     color: var(--color-ink);
     font-size: 17px;
   }
   p {
     text-wrap: pretty;
   }
-  h1 {
-    font-variation-settings: "opsz" 24;
-  }
+  h1,
   dd {
-    font-variation-settings: "opsz" 11;
+    font-stretch: 116%;
   }
   h1,
   h2 {
@@ -56,25 +54,24 @@
     cursor: pointer;
   }
   input[type="range"]::-webkit-slider-runnable-track {
-    height: 6px;
+    height: 8px;
     background: linear-gradient(to right, var(--fill, var(--color-desk)) var(--at, 50%), var(--track, var(--color-rule)) var(--at, 50%));
   }
   input[type="range"]::-moz-range-track {
-    height: 6px;
+    height: 8px;
     background: var(--track, var(--color-rule));
   }
   input[type="range"]::-moz-range-progress {
-    height: 6px;
+    height: 8px;
     background: var(--fill, var(--color-desk));
   }
   input[type="range"]::-webkit-slider-thumb {
     appearance: none;
     width: 20px;
     height: 20px;
-    margin-top: -7px;
+    margin-top: -6px;
     background: var(--fill, var(--color-desk));
     border: 3px solid white;
-    box-shadow: 0 1px 4px #0006;
   }
   input[type="range"]::-moz-range-thumb {
     width: 14px;
@@ -82,34 +79,29 @@
     border-radius: 0;
     background: var(--fill, var(--color-desk));
     border: 3px solid white;
-    box-shadow: 0 1px 4px #0006;
   }
 }
 
-@utility leather {
-  background-color: var(--color-desk);
-  background-image: radial-gradient(120% 90% at 72% 38%, #7d2440 0%, #521427 48%, #330916 100%);
-}
-/* The 3D scene has its own backdrop, so its edges fade into the leather. */
-@utility toy-fade {
-  mask-image: linear-gradient(to right, transparent, black 16%, black 84%, transparent), linear-gradient(transparent, black 5%, black 93%, transparent);
-  mask-composite: intersect;
+@utility note {
+  background:
+    linear-gradient(#111 0 0) 0 0 / 100% 14px no-repeat,
+    var(--color-note);
 }
 @utility h-section {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
-  line-height: 1.08;
-  letter-spacing: -0.01em;
-  font-variation-settings: "opsz" 11;
+  font-weight: 800;
+  font-stretch: 116%;
+  font-size: clamp(1.45rem, 2.4vw, 2.05rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
 }
 @utility btn {
-  border: 2px solid var(--color-desk);
+  border: 3px solid var(--color-desk);
   padding: 0.5rem 1rem;
-  font-weight: 650;
+  font-weight: 700;
   background: transparent;
   &:hover {
-    background: #52142714;
+    background: #ffd60a;
   }
 }
 @utility btn-main {

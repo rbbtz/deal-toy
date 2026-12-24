@@ -43,7 +43,7 @@ export function Bridge({ r }: { r: Result }) {
           value={`${s.v > 0 ? "+" : ""}${short(s.v)}`}
           left={spot(s.a)}
           width={spot(s.b) - spot(s.a)}
-          tone={s.v < 0 ? "var(--color-junior)" : "#3d9dbb"}
+          tone={s.v < 0 ? "var(--color-note)" : "#111111"}
         />
       ))}
       <Row label="Back to the fund" value={short(r.proceeds)} left={spot(0)} width={spot(r.proceeds) - spot(0)} tone="var(--color-desk)" strong />
@@ -69,33 +69,33 @@ export function LoanChart({ plan, bad, limit, dropped }: { plan: Year[]; bad: Ye
       <title
         id={id}
       >{`Debt as a multiple of EBITDA each year against a loan limit of ${times(limit)}. In the bad case it peaks at ${times(worst.leverage)} in year ${worst.year}.`}</title>
-      <rect x={46} y={py(cap)} width={w - 150} height={py(limit) - py(cap)} fill="#f0745c" opacity={0.17} />
-      <line x1={46} x2={w - 104} y1={py(limit)} y2={py(limit)} stroke="#b23a24" strokeWidth={2} />
-      <text x={w - 96} y={py(limit) + 5} fontSize={14} fontWeight={650} fill="#b23a24">{`Limit ${times(limit)}`}</text>
+      <rect x={46} y={py(cap)} width={w - 150} height={py(limit) - py(cap)} fill="#d9211a" opacity={0.17} />
+      <line x1={46} x2={w - 104} y1={py(limit)} y2={py(limit)} stroke="#d9211a" strokeWidth={2} />
+      <text x={w - 96} y={py(limit) + 5} fontSize={14} fontWeight={650} fill="#d9211a">{`Limit ${times(limit)}`}</text>
       {Array.from({ length: Math.floor(cap / step) + 1 }, (_, i) => i * step).map((v) => (
-        <text key={v} x={36} y={py(v) + 5} fontSize={14} textAnchor="end" fill="#6d4d57">{`${v}x`}</text>
+        <text key={v} x={36} y={py(v) + 5} fontSize={14} textAnchor="end" fill="#4d4d4d">{`${v}x`}</text>
       ))}
       {plan.map((y) => (
-        <text key={y.year} x={px(y.year)} y={h - 10} fontSize={14} textAnchor="middle" fill="#6d4d57">{`Year ${y.year}`}</text>
+        <text key={y.year} x={px(y.year)} y={h - 10} fontSize={14} textAnchor="middle" fill="#4d4d4d">{`Year ${y.year}`}</text>
       ))}
-      <path d={path(plan)} fill="none" stroke="#3d9dbb" strokeWidth={3} />
-      {dropped && <path d={path(bad)} fill="none" stroke="#521427" strokeWidth={3.5} />}
+      <path d={path(plan)} fill="none" stroke="#2447ff" strokeWidth={3} />
+      {dropped && <path d={path(bad)} fill="none" stroke="#111111" strokeWidth={3.5} />}
       {(dropped ? bad : plan).map((y) => (
         <circle
           key={y.year}
           cx={px(y.year)}
           cy={py(y.leverage)}
           r={5.5}
-          fill={y.leverage > limit ? "#b23a24" : dropped ? "#521427" : "#3d9dbb"}
+          fill={y.leverage > limit ? "#d9211a" : dropped ? "#111111" : "#2447ff"}
           stroke="white"
           strokeWidth={2}
         />
       ))}
-      <text x={w - 96} y={py(last.leverage) + 5} fontSize={14} fontWeight={650} fill="#12657f">
+      <text x={w - 96} y={py(last.leverage) + 5} fontSize={14} fontWeight={650} fill="#2447ff">
         {dropped && !apart ? "" : "The plan"}
       </text>
       {dropped && (
-        <text x={w - 96} y={py(lastBad.leverage) + 5} fontSize={14} fontWeight={650} fill="#521427">
+        <text x={w - 96} y={py(lastBad.leverage) + 5} fontSize={14} fontWeight={650} fill="#111111">
           {apart ? "Bad year" : "Both"}
         </text>
       )}
@@ -142,7 +142,7 @@ export function Grid({
                 const v = cell(e, c);
                 const good = v >= target / 100;
                 const now = e === deal.entry && c === deal.exit;
-                const tone = good ? "bg-equity text-ink" : v < 0 ? "bg-junior text-ink" : "bg-page text-ink";
+                const tone = good ? "bg-equity text-ink" : v < 0 ? "bg-note text-white" : "bg-page text-ink";
                 return (
                   <td key={c} className="p-0">
                     <button
@@ -229,7 +229,7 @@ export function SplitBar({ parts }: { parts: { name: string; value: number; tone
               <i aria-hidden="true" className="size-3 shrink-0" style={{ background: p.tone }} />
               {p.name}
             </dt>
-            <dd className="font-display text-2xl">{money(p.value)}</dd>
+            <dd className="font-display font-extrabold text-2xl tracking-tight">{money(p.value)}</dd>
             <dd className="text-soft leading-snug">{p.note}</dd>
           </div>
         ))}

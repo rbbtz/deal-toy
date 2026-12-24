@@ -22,7 +22,7 @@ const D = 0.95;
 const H = 3.5;
 // The layers stop below the engraving, so the words always sit on clear acrylic.
 const INNER = 2.1;
-const COLORS = { senior: "#f2a51f", junior: "#ee5f45", equity: "#7fd0ea" };
+const COLORS = { senior: "#161616", junior: "#2447ff", equity: "#ffd60a" };
 
 /** The words cast into the face of the block, set the way a deal announcement is. */
 function useEngraving(lines: string[]) {
@@ -41,7 +41,7 @@ function useEngraving(lines: string[]) {
     g.fillStyle = "#ffffff";
     all.forEach((line, i) => {
       let size = i === 0 ? 104 : i === 1 ? 128 : 70;
-      const face = () => `${i === 1 ? 800 : 700} ${size}px "Bodoni Moda Variable", Didot, serif`;
+      const face = () => `900 ${size}px "Archivo Variable", system-ui, sans-serif`;
       g.font = face();
       while (g.measureText(line).width > 930 && size > 20) {
         size -= 2;
@@ -102,7 +102,7 @@ export default function Toy({ layers, lines, still, onReady }: Props) {
       aria-hidden="true"
       tabIndex={-1}
     >
-      <color attach="background" args={["#651a33"]} />
+      <color attach="background" args={["#d9211a"]} />
       <ambientLight intensity={0.7} />
       <directionalLight position={[4, 6, 5]} intensity={1.6} />
       <group position={[0, 0.1, 0]} scale={0.93}>
@@ -119,14 +119,14 @@ export default function Toy({ layers, lines, still, onReady }: Props) {
         </mesh>
         <mesh position={[0, -H / 2 - 0.09, 0]}>
           <boxGeometry args={[W + 0.36, 0.18, D + 0.42]} />
-          <meshPhysicalMaterial color="#1a0509" roughness={0.25} clearcoat={1} />
+          <meshPhysicalMaterial color="#111111" roughness={0.25} clearcoat={1} />
         </mesh>
       </group>
       <Environment resolution={256} frames={1}>
         <Lightformer intensity={5} position={[-4, 3, 3]} scale={[2, 6, 1]} />
         <Lightformer intensity={3} position={[5, 1, 2]} scale={[1.2, 7, 1]} />
         <Lightformer intensity={2.4} position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[8, 3, 1]} />
-        <Lightformer intensity={0.5} color="#ffb7c6" position={[0, 0, -6]} scale={[9, 5, 1]} />
+        <Lightformer intensity={0.5} color="#ffffff" position={[0, 0, -6]} scale={[9, 5, 1]} />
       </Environment>
       <OrbitControls enableZoom={false} enablePan={false} minPolarAngle={1.1} maxPolarAngle={1.62} />
     </Canvas>

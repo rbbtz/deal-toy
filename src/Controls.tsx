@@ -13,7 +13,7 @@ interface SliderProps {
 }
 export function Slider({ label, value, min, max, step = 1, shown, onChange, dark }: SliderProps) {
   const id = useId();
-  const style = { "--at": `${((value - min) / (max - min)) * 100}%`, ...(dark ? { "--fill": "#8fd3e8", "--track": "#ffffff40" } : {}) } as React.CSSProperties;
+  const style = { "--at": `${((value - min) / (max - min)) * 100}%`, ...(dark ? { "--fill": "#ffd60a", "--track": "#ffffff80" } : {}) } as React.CSSProperties;
   return (
     <div>
       <label htmlFor={id} className="flex justify-between gap-3 font-semibold leading-snug">
