@@ -2,9 +2,29 @@
 @import "@fontsource-variable/archivo/wdth.css";
 
 /* Flat red, heavy black bars and wide numerals, after the emergency banknotes Herbert Bayer drew in 1923. Inside the block: black senior loan, blue junior loan, yellow equity. */
+/* Arial sized to match Archivo, so the page does not move when the web font arrives. */
+@font-face {
+  font-family: "Archivo Backup";
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  font-weight: 400;
+  size-adjust: 96%;
+}
+@font-face {
+  font-family: "Archivo Backup";
+  src: local("Arial Bold"), local("Liberation Sans Bold"), local("Roboto Black");
+  font-weight: 700;
+  size-adjust: 98%;
+}
+@font-face {
+  font-family: "Archivo Wide Backup";
+  src: local("Arial Bold"), local("Liberation Sans Bold"), local("Roboto Black");
+  font-weight: 800 900;
+  size-adjust: 124%;
+}
+
 @theme {
-  --font-display: "Archivo Variable", system-ui, sans-serif;
-  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --font-display: "Archivo Variable", "Archivo Wide Backup", system-ui, sans-serif;
+  --font-sans: "Archivo Variable", "Archivo Backup", system-ui, sans-serif;
   --color-desk: #111111;
   --color-desk-deep: #d9211a;
   --color-ink: #111111;
