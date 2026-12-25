@@ -126,7 +126,7 @@ export default function App() {
 
   return (
     <>
-      <header className="note on-desk text-white">
+      <header className="note on-desk text-ink">
         <div className="mx-auto grid max-w-[84rem] grid-cols-[minmax(0,1fr)] gap-x-10 px-4 pt-9 pb-7 sm:px-10 lg:grid-cols-[1.08fr_1fr]">
           <div className="flex flex-col">
             <p className="font-bold">Deal Toy</p>
@@ -144,13 +144,13 @@ export default function App() {
                     aria-pressed={deal.name === s.deal.name}
                     title={s.note}
                     onClick={() => load(s.deal)}
-                    className="border-3 border-white px-4 py-2 font-semibold hover:bg-white/15 aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-ink"
+                    className="border-3 border-ink px-4 py-2 font-semibold hover:bg-white/25 aria-pressed:bg-ink aria-pressed:text-white"
                   >
                     {s.title}
                   </button>
                 ))}
               </div>
-              <p className="mt-2 text-white">{DEALS.find((s) => s.deal.name === deal.name)?.note ?? "Your own deal"}</p>
+              <p className="mt-2 text-ink">{DEALS.find((s) => s.deal.name === deal.name)?.note ?? "Your own deal"}</p>
             </fieldset>
           </div>
 
@@ -174,7 +174,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="mt-2 grid items-end gap-x-10 gap-y-5 border-white border-t-4 pt-5 lg:col-span-2 lg:grid-cols-[1.08fr_1fr]">
+          <div className="mt-2 grid items-end gap-x-10 gap-y-5 border-ink border-t-4 pt-5 lg:col-span-2 lg:grid-cols-[1.08fr_1fr]">
             <Slider
               dark
               label="Move through the deal"
@@ -255,7 +255,7 @@ export default function App() {
                   <span className="font-semibold tabular-nums">{e === null ? "60%+" : `${e.toFixed(0)}%`}</span>
                   <i
                     aria-hidden="true"
-                    className={`mt-1 block ${i + 1 === dropYear ? "bg-desk" : "bg-[#bdbdbd]"}`}
+                    className={`mt-1 block ${i + 1 === dropYear ? "bg-desk" : "bg-[#c9cfc4]"}`}
                     style={{ height: `${Math.max(3, ((e ?? 60) / 60) * 84)}px` }}
                   />
                   <span className="text-soft">{`Year ${i + 1}`}</span>
@@ -286,7 +286,7 @@ export default function App() {
               target={target}
               onPick={(entry, exit) => set({ entry, exit })}
             />
-            <p className="mt-2 text-soft">Yellow squares reach the target. Red ones lose money. Pick a square to use its prices.</p>
+            <p className="mt-2 text-soft">Pale yellow squares reach the target. Coral ones lose money. Pick a square to use its prices.</p>
           </Panel>
 
           <Panel

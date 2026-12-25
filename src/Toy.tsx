@@ -22,7 +22,7 @@ const D = 0.95;
 const H = 3.5;
 // The layers stop below the engraving, so the words always sit on clear acrylic.
 const INNER = 2.1;
-const COLORS = { senior: "#161616", junior: "#2447ff", equity: "#ffd60a" };
+const COLORS = { senior: "#253122", junior: "#a5c8d1", equity: "#f5ecc2" };
 
 /** The words cast into the face of the block, set the way a deal announcement is. */
 function useEngraving(lines: string[]) {
@@ -38,7 +38,7 @@ function useEngraving(lines: string[]) {
     if (!g) return t;
     const all = key.split("\n");
     g.textAlign = "center";
-    g.fillStyle = "#ffffff";
+    g.fillStyle = "#253122";
     all.forEach((line, i) => {
       let size = i === 0 ? 104 : i === 1 ? 128 : 70;
       const face = () => `900 ${size}px "Archivo Variable", system-ui, sans-serif`;
@@ -102,7 +102,7 @@ export default function Toy({ layers, lines, still, onReady }: Props) {
       aria-hidden="true"
       tabIndex={-1}
     >
-      <color attach="background" args={["#d9211a"]} />
+      <color attach="background" args={["#f48067"]} />
       <ambientLight intensity={0.7} />
       <directionalLight position={[4, 6, 5]} intensity={1.6} />
       <group position={[0, 0.1, 0]} scale={0.93}>
@@ -119,7 +119,7 @@ export default function Toy({ layers, lines, still, onReady }: Props) {
         </mesh>
         <mesh position={[0, -H / 2 - 0.09, 0]}>
           <boxGeometry args={[W + 0.36, 0.18, D + 0.42]} />
-          <meshPhysicalMaterial color="#111111" roughness={0.25} clearcoat={1} />
+          <meshPhysicalMaterial color="#253122" roughness={0.25} clearcoat={1} />
         </mesh>
       </group>
       <Environment resolution={256} frames={1}>

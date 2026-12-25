@@ -25,18 +25,18 @@
 @theme {
   --font-display: "Archivo Variable", "Archivo Wide Backup", system-ui, sans-serif;
   --font-sans: "Archivo Variable", "Archivo Backup", system-ui, sans-serif;
-  --color-desk: #111111;
-  --color-desk-deep: #d9211a;
-  --color-ink: #111111;
-  --color-soft: #4d4d4d;
-  --color-page: #ececec;
-  --color-rule: #bdbdbd;
-  --color-equity: #ffd60a;
-  --color-equity-deep: #111111;
-  --color-junior: #2447ff;
-  --color-junior-deep: #d9211a;
-  --color-senior: #111111;
-  --color-note: #d9211a;
+  --color-desk: #253122;
+  --color-desk-deep: #f48067;
+  --color-ink: #253122;
+  --color-soft: #55604f;
+  --color-page: #edefe8;
+  --color-rule: #c9cfc4;
+  --color-equity: #f5ecc2;
+  --color-equity-deep: #437742;
+  --color-junior: #a5c8d1;
+  --color-junior-deep: #f48067;
+  --color-senior: #253122;
+  --color-note: #f48067;
 }
 
 @layer base {
@@ -104,7 +104,7 @@
 
 @utility note {
   background:
-    linear-gradient(#111 0 0) 0 0 / 100% 14px no-repeat,
+    linear-gradient(#253122 0 0) 0 0 / 100% 14px no-repeat,
     var(--color-note);
 }
 @utility h-section {
@@ -121,13 +121,13 @@
   font-weight: 700;
   background: transparent;
   &:hover {
-    background: #ffd60a;
+    background: #f5ecc2;
   }
 }
 @utility btn-main {
   background: var(--color-desk);
   color: white;
   &:hover {
-    background: var(--color-desk-deep);
+    background: #437742;
   }
 }
